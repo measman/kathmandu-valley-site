@@ -19,6 +19,7 @@ export type Place = {
   shortName: string;
   slug: string;
   image?: string;
+  images?: string[];
   locationText: string;
   existenceText: string;
   descriptionText: string;
@@ -27,10 +28,18 @@ export type Place = {
   stats: string[];
 };
 
+type SectionImageEntry = {
+  image: string;
+  caption?: string;
+};
+
 type RawPlace = {
   name: string;
   district: string;
   description: string;
+  image?: string;
+  images?: string[];
+  sectionImages?: Record<string, SectionImageEntry>;
 };
 
 const districtOrder: DistrictName[] = ["Kathmandu", "Lalitpur", "Bhaktapur"];
@@ -56,84 +65,25 @@ const districtDescriptions: Record<DistrictName, string> = {
     "Bhaktapur preserves the feel of a medieval Newar capital, with its tiered temples, palace compounds, and square-by-square civic texture.",
 };
 
-export const PLACE_IMAGES: Record<string, string> = {
-  "basantapur-durbar-square": "/images/places/ktm_durbar_sqr.jpg",
-  "kathesimbhu-stupa": "/images/places/kathesimbhu.jpg",
-  "narayanhity-palace-museum": "/images/places/Narayanhiti palace.jpg",
-  "tribhuwan-park": "/images/places/Tribhuwan Park.jpg",
-  "swoyambhunath": "/images/places/swoyambhunath.jpg",
-  "jal-binayak-koina-ganesh-chobhar": "/images/places/jalbinayak1.jpg",
-  "taudaha": "/images/places/taudaha.jpg",
-  "shesh-narayan-pharping": "/images/places/sheshnarayan2.jpg",
-  "pharping-hydropower-station-soukhel-pharping": "/images/places/hydrostation.JPG",
-  "dakshinkali-temple": "/images/places/dakshinkali.jpg",
-  "bagh-bhairav-kirtipur": "/images/places/baghbhairab.jpg",
-  "adinath-lokeshwor-chobhar": "/images/places/chobhar adinath.jpg",
-  "patan-durbar-square": "/images/places/patan durbar square.jpg",
-  "rato-machhindranath-tabahal-patan": "/images/places/rato machhindranath.jpg",
-  "hiranya-varna-mahabihar-golden-temple-kwabahal-patan": "/images/places/golden temple.jpg",
-  "kumbheshwara-temple": "/images/places/kumshiva.jpg",
-  "mahabouddha-patan": "/images/places/mahabauddha.jpg",
-  "rudra-varna-mahabihar-ukubahal": "/images/places/ukubahal.jpg",
-  "central-zoo-jawalakhel": "/images/places/zoo.jpg",
-  "ashokan-stupas-patan": "/images/places/lagan stupa.jpg",
-  "godawari": "/images/places/godavari.JPG",
-  "bajrabarahi-chapagaon": "/images/places/bajrabarahi temple.jpg",
-  "nagdaha-dhapakhel": "/images/places/nagdaha.jpg",
-  "santaneshwor-mahadev-jharuwarashi-badegaon": "/images/places/santaneswor.jpg",
-  "karya-vinayak": "/images/places/karyabinayak.jpg",
-  "sikali-khokana": "/images/places/sikali.jpg",
-  "rato-machhindranath-bungamati": "/images/places/machhindra bungamati.jpg",
-  "bhaktapur-durbar-square": "/images/places/bhaktapur Durbar square.jpg",
-  "nyatapola-temple": "/images/places/nyatapol.jpg",
-  "dattatreya-temple": "/images/places/dattatrya.jpg",
-  "siddha-pokhari": "/images/places/siddha pokhari.jpg",
-  "changu-narayan-bhaktapur": "/images/places/changunarayan.jpg",
-  "doleshwor-mahadev-sipadol-bhaktapur": "/images/places/doleswor.jpg",
-  "kailashnath-mahadev-statue-sanga": "/images/places/sanga mahadev.jpg",
-};
+const rawPlacesByName = new Map<string, RawPlace>(
+  (rawPlaces as RawPlace[]).map((entry) => [entry.name, entry])
+);
 
-const SECTION_IMAGES: Record<string, { image: string; caption: string }> = {
-  // Basantapur sub-monuments
-  "kasthamandap": { image: "/images/places/kasthamandap.jpg", caption: "Historic wooden pavilion Kasthamandap (Maru Sata)" },
-  "gaddi baithak": { image: "/images/places/gaddi baithakk.jpg", caption: "Neoclassical Gaddi Baithak hall" },
-  "kaal bhairav": { image: "/images/places/kaalbhairav.jpg", caption: "Colossal 12ft stone carving of Kaal Bhairav" },
-  "taleju bell": { image: "/images/places/taleju bell.jpg", caption: "Sacred Taleju Bell and ceremonial drums" },
-  "taleju bhawani": { image: "/images/places/taleju ktm.jpg", caption: "Towering Taleju Bhawani temple" },
-  "hanuman dhoka": { image: "/images/places/basantapurmuseum.jpg", caption: "Hanuman Dhoka Royal Palace & Museum" },
+export const PLACE_IMAGES: Record<string, string> = Object.fromEntries(
+  (rawPlaces as RawPlace[])
+    .filter((entry) => Boolean(entry.image || entry.images?.[0]))
+    .map((entry) => [slugifyName(entry.name), entry.image ?? entry.images![0]])
+);
 
-  // Patan sub-monuments
-  "krishna mandir": { image: "/images/places/krishna mandir.jpg", caption: "Shikhara-style stone Krishna Mandir" },
-  "mul chowk": { image: "/images/places/mulchowk.jpg", caption: "Sacred ritual courtyard of Mul Chowk" },
-  "sundari chowk": { image: "/images/places/sundari chowk.jpg", caption: "Sundari Chowk featuring the royal Tusha Hiti bath" },
-  "keshav chowk": { image: "/images/places/keshav chowk.jpg", caption: "Keshav Narayan Chowk, courtyard of Patan Museum" },
-  "bhandarkhal": { image: "/images/places/bhandarkhal.jpg", caption: "Bhandarkhal royal garden and water reservoir" },
-  "patan museum": { image: "/images/places/patan museum.jpg", caption: "Patan Museum historical gallery" },
-  "bhimsen temple": { image: "/images/places/bhimsen temple.jpg", caption: "Three-tiered pagoda of Bhimsen" },
-  "vishwanath temple": { image: "/images/places/bishwanath.jpg", caption: "Vishwanath temple with guardian elephants" },
-  "hari shankar temple": { image: "/images/places/harishankar.jpg", caption: "Hari Shankar temple dedicated to Vishnu & Shiva" },
-  "taleju temple": { image: "/images/places/taleju patan.jpg", caption: "Taleju temple overlooking Patan palace" },
-  "char narayan": { image: "/images/places/jagannarayan.jpg", caption: "Char Narayan temple, the oldest in Patan Durbar Square" },
-
-  // Bhaktapur sub-monuments
-  "55 window": { image: "/images/places/55 window palace.jpg", caption: "Palace of 55 Carved Windows" },
-  "national art museum": { image: "/images/places/bhaktapur museum.jpg", caption: "National Art Museum of Bhaktapur" },
-
-  // Ashokan Stupas
-  "southern stupa": { image: "/images/places/lagan stupa.jpg", caption: "Southern Ashokan Stupa at Lagankhel" },
-  "western stupa": { image: "/images/places/pucho thur.jpg", caption: "Western Ashokan Stupa at Pulchowk" },
-  "eastern stupa": { image: "/images/places/teta thur.JPG", caption: "Eastern Ashokan Stupa at Imadol" },
-  "northern stupa": { image: "/images/places/ibahi stupa.jpg", caption: "Northern Ashokan Stupa at Sankhamul" },
-
-  // Other Subsections
-  "bagalamukhi": { image: "/images/places/bagalamukhi.jpg", caption: "Bagalamukhi shrine within Kumbheshwara complex" },
-  "pharping reservoir": { image: "/images/places/pharping reservoir.jpg", caption: "Masonry reservoir and intake channels at Pharping" },
-};
-
-function matchSectionImage(title: string): { image: string; caption: string } | undefined {
+function matchSectionImage(
+  title: string,
+  sectionImages?: Record<string, SectionImageEntry>
+): SectionImageEntry | undefined {
+  if (!sectionImages) return undefined;
+  if (sectionImages[title]) return sectionImages[title];
   const lower = title.toLowerCase();
-  for (const [key, val] of Object.entries(SECTION_IMAGES)) {
-    if (lower.includes(key)) {
+  for (const [key, val] of Object.entries(sectionImages)) {
+    if (lower.includes(key.toLowerCase())) {
       return val;
     }
   }
@@ -159,7 +109,10 @@ function buildShortName(name: string): string {
   return withComma || withoutParenthesis;
 }
 
-function parseStructuredPlace(description: string): {
+function parseStructuredPlace(
+  description: string,
+  sectionImages?: Record<string, SectionImageEntry>
+): {
   locationText: string;
   existenceText: string;
   descriptionText: string;
@@ -203,7 +156,7 @@ function parseStructuredPlace(description: string): {
 
     if (isTitle) {
       if (currentSubTitle && currentSubContent.length > 0) {
-        const secImg = matchSectionImage(currentSubTitle);
+        const secImg = matchSectionImage(currentSubTitle, sectionImages);
         sections.push({
           title: currentSubTitle,
           content: currentSubContent.join("\n\n"),
@@ -227,7 +180,7 @@ function parseStructuredPlace(description: string): {
   }
 
   if (currentSubTitle && currentSubContent.length > 0) {
-    const secImg = matchSectionImage(currentSubTitle);
+    const secImg = matchSectionImage(currentSubTitle, sectionImages);
     sections.push({
       title: currentSubTitle,
       content: currentSubContent.join("\n\n"),
@@ -279,7 +232,8 @@ function buildPlaceList(): Place[] {
     const slug = nextIndex === 0 ? baseSlug : `${baseSlug}-${nextIndex}`;
     slugUsage.set(baseSlug, nextIndex + 1);
 
-    const { locationText, existenceText, descriptionText, sections } = parseStructuredPlace(entry.description);
+    const { locationText, existenceText, descriptionText, sections } =
+      parseStructuredPlace(entry.description, entry.sectionImages);
 
     // Also populate core sections so backwards-compatible iterators work smoothly
     const allSections: PlaceSection[] = [];
@@ -294,7 +248,8 @@ function buildPlaceList(): Place[] {
     }
     allSections.push(...sections);
 
-    const image = PLACE_IMAGES[slug];
+    const image = entry.image ?? entry.images?.[0] ?? PLACE_IMAGES[slug];
+    const images = entry.images ?? (image ? [image] : undefined);
 
     return {
       id: `${districtSlugs[district]}-${slug}`,
@@ -304,6 +259,7 @@ function buildPlaceList(): Place[] {
       shortName: buildShortName(entry.name),
       slug,
       image,
+      images,
       locationText,
       existenceText,
       descriptionText,
@@ -338,8 +294,9 @@ export async function getPlaces(): Promise<Place[]> {
     const slug = nextIndex === 0 ? baseSlug : `${baseSlug}-${nextIndex}`;
     slugUsage.set(baseSlug, nextIndex + 1);
 
+    const localEntry = rawPlacesByName.get(entry.name);
     const { locationText, existenceText, descriptionText, sections } =
-      parseStructuredPlace(entry.description);
+      parseStructuredPlace(entry.description, localEntry?.sectionImages);
 
     const allSections: PlaceSection[] = [];
     if (locationText)
@@ -350,7 +307,8 @@ export async function getPlaces(): Promise<Place[]> {
       allSections.push({ title: "Description", content: descriptionText, badge: "Architecture" });
     allSections.push(...sections);
 
-    const image = PLACE_IMAGES[slug];
+    const image = localEntry?.image ?? localEntry?.images?.[0] ?? PLACE_IMAGES[slug];
+    const images = localEntry?.images ?? (image ? [image] : undefined);
 
     return {
       id: `${districtSlugs[district]}-${slug}`,
@@ -360,6 +318,7 @@ export async function getPlaces(): Promise<Place[]> {
       shortName: buildShortName(entry.name),
       slug,
       image,
+      images,
       locationText,
       existenceText,
       descriptionText,
