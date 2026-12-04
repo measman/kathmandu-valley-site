@@ -26,7 +26,7 @@
                 "caption": "Trailokya Mohan Narayan Temple"
             },
             "Kasthamandap (Maru Sata)": {
-                "image": "/images/places/Kasthamandap.jpg",
+                "image": "/images/places/kasthamandap.jpg",
                 "caption": "Historic wooden pavilion Kasthamandap (Maru Sata)"
             },
             "Maju Dega Temple": {
@@ -211,9 +211,9 @@
         "name": "Swoyambhunath",
         "district": "Kathmandu",
         "description": "Location:\nPerched atop a conical hilltop in western Kathmandu, commanding panoramic views across the valley.\n\nExistence:\nEnlisted as a UNESCO World Heritage Site in 1979. Founded in the early 5th century CE by King Vrsadeva, with mythological roots in the Swayambhu Purana describing the primordial lotus flame.\n\nDescription:\nA revered sacred stupa complex featuring a whitewashed dome, harmika with the all-seeing eyes of Buddha, and 13 gilded tiers. The hilltop is home to Harati Mata temple, chaityas, Tibetan monasteries, and the famous resident monkeys.",
-        "image": "/images/places/Swoyambhunath.jpg",
+        "image": "/images/places/swoyambhunath.jpg",
         "images": [
-            "/images/places/Swoyambhunath.jpg"
+            "/images/places/swoyambhunath.jpg"
         ]
     },
     {
@@ -267,9 +267,9 @@
         "name": "Taudaha",
         "district": "Kathmandu",
         "description": "Location:\nLocated approximately 6 km southwest of Lagankhel along the road to Pharping in southern Kathmandu.\n\nExistence:\nAccording to mythology, when Manjushri cut the Chobhar gorge to drain the valley's ancient lake, King Karkotak, king of serpents (Nagas), was granted Taudaha as his permanent underwater kingdom.\n\nDescription:\nA pristine 4-hectare natural freshwater lake fringed with willows and reeds, serving as an important ecological wetland sanctuary for migratory Himalayan birds and a sacred site during Nag Panchami.",
-        "image": "/images/places/Taudaha.jpg",
+        "image": "/images/places/taudaha.jpg",
         "images": [
-            "/images/places/Taudaha.jpg"
+            "/images/places/taudaha.jpg"
         ]
     },
     {
@@ -340,7 +340,7 @@
         ],
         "sectionImages": {
             "Krishna Mandir": {
-                "image": "/images/places/Krishna Mandir.jpg",
+                "image": "/images/places/krishna mandir.jpg",
                 "caption": "Shikhara-style stone Krishna Mandir"
             },
             "Mul Chowk": {
@@ -348,7 +348,7 @@
                 "caption": "Sacred ritual courtyard of Mul Chowk"
             },
             "Sundari Chowk": {
-                "image": "/images/places/Sundari Chowk.jpg",
+                "image": "/images/places/sundari chowk.jpg",
                 "caption": "Sundari Chowk featuring the royal Tusha Hiti bath"
             },
             "Keshav Chowk": {
@@ -364,7 +364,7 @@
                 "caption": "Royal Palace and Patan Museum"
             },
             "Bhimsen Temple": {
-                "image": "/images/places/Bhimsen Temple.jpg",
+                "image": "/images/places/bhimsen temple.jpg",
                 "caption": "Three-tiered pagoda of Bhimsen"
             },
             "Vishwanath Temple": {
@@ -597,9 +597,9 @@
         "name": "Siddha Pokhari",
         "district": "Bhaktapur",
         "description": "Location:\nLocated near the western entrance gate of Bhaktapur, just outside the historic urban core.\n\nExistence:\nBuilt in the 15th century during the reign of King Yaksha Malla over older medieval water foundations.\n\nDescription:\nThe oldest and largest rectangular artificial pond in Bhaktapur (275m by 92m), known locally as Ta Pukhu, surrounded by shade trees and stone god niches.",
-        "image": "/images/places/Siddha Pokhari.jpg",
+        "image": "/images/places/siddha pokhari.jpg",
         "images": [
-            "/images/places/Siddha Pokhari.jpg"
+            "/images/places/siddha pokhari.jpg"
         ]
     },
     {
