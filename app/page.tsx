@@ -23,7 +23,7 @@ const districtSlugs: Record<DistrictName, string> = {
 export default async function HomePage() {
   const allPlaces = await getPlaces();
 
-  // Build districtData from live Supabase places
+  // Build districtData from local places data
   const districtData = districtNames.map((district) => ({
     district,
     slug: districtSlugs[district],

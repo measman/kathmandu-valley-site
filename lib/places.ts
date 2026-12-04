@@ -1,5 +1,4 @@
 import rawPlaces from "../places-data.json";
-import { fetchRawPlaces } from "./supabase";
 
 export type DistrictName = "Kathmandu" | "Lalitpur" | "Bhaktapur";
 
@@ -64,10 +63,6 @@ const districtDescriptions: Record<DistrictName, string> = {
   Bhaktapur:
     "Bhaktapur preserves the feel of a medieval Newar capital, with its tiered temples, palace compounds, and square-by-square civic texture.",
 };
-
-const rawPlacesByName = new Map<string, RawPlace>(
-  (rawPlaces as RawPlace[]).map((entry) => [entry.name, entry])
-);
 
 export const PLACE_IMAGES: Record<string, string> = Object.fromEntries(
   (rawPlaces as RawPlace[])
@@ -274,59 +269,10 @@ function buildPlaceList(): Place[] {
 export const places: Place[] = buildPlaceList();
 
 /**
- * Fetches places from Supabase and applies the same processing as buildPlaceList().
- * Use this in page components to get live data from the database.
- * Falls back to the local JSON data if Supabase is unavailable.
+ * Returns all places loaded from local places-data.json.
  */
 export async function getPlaces(): Promise<Place[]> {
-  const raw = await fetchRawPlaces();
-  if (raw.length === 0) {
-    // Fallback to local JSON if Supabase returned nothing
-    return places;
-  }
-
-  const slugUsage = new Map<string, number>();
-
-  return raw.map((entry) => {
-    const district = (entry.district as DistrictName) || "Kathmandu";
-    const baseSlug = slugifyName(entry.name);
-    const nextIndex = slugUsage.get(baseSlug) ?? 0;
-    const slug = nextIndex === 0 ? baseSlug : `${baseSlug}-${nextIndex}`;
-    slugUsage.set(baseSlug, nextIndex + 1);
-
-    const localEntry = rawPlacesByName.get(entry.name);
-    const { locationText, existenceText, descriptionText, sections } =
-      parseStructuredPlace(entry.description, localEntry?.sectionImages);
-
-    const allSections: PlaceSection[] = [];
-    if (locationText)
-      allSections.push({ title: "Location", content: locationText, badge: "Setting" });
-    if (existenceText)
-      allSections.push({ title: "Existence", content: existenceText, badge: "History" });
-    if (descriptionText)
-      allSections.push({ title: "Description", content: descriptionText, badge: "Architecture" });
-    allSections.push(...sections);
-
-    const image = localEntry?.image ?? localEntry?.images?.[0] ?? PLACE_IMAGES[slug];
-    const images = localEntry?.images ?? (image ? [image] : undefined);
-
-    return {
-      id: `${districtSlugs[district]}-${slug}`,
-      name: entry.name,
-      district,
-      description: entry.description,
-      shortName: buildShortName(entry.name),
-      slug,
-      image,
-      images,
-      locationText,
-      existenceText,
-      descriptionText,
-      sections: allSections,
-      summary: summarizeDescription(descriptionText || entry.description),
-      stats: extractStats(entry.description),
-    };
-  });
+  return places;
 }
 export const districtNames = districtOrder;
 export const districtData = districtOrder.map((district) => ({
